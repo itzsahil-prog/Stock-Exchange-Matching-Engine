@@ -66,7 +66,6 @@ class Order:
             self.status = OrderStatus.PARTIAL
     
     def cancel(self) -> None:
-        """Cancel the order (lazy deletion)"""
         self.status = OrderStatus.CANCELLED
         self.active = False
     
