@@ -105,7 +105,6 @@ class MarketMaker:
         except Exception as e:
             logger.error(f"Error placing buy order: {e}")
         
-        # Place sell order
         try:
             sell_result = self.engine.submit_order(
                 symbol=symbol,
