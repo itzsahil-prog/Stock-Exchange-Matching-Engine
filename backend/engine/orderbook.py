@@ -195,7 +195,6 @@ class OrderBook:
         ]
     
     def _get_best_price(self, heap: list, is_bid: bool) -> Optional[int]:
-        """Get best price from a side, skipping cancelled orders"""
         for price_key, seq, order in heap:
             if order.active:
                 return -price_key if is_bid else price_key
