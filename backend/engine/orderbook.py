@@ -102,7 +102,6 @@ class OrderBook:
         }
     
     def get_spread(self) -> Optional[dict]:
-        """Get bid-ask spread"""
         best_bid = self._get_best_price(self.bids, is_bid=True)
         best_ask = self._get_best_price(self.asks, is_bid=False)
         
