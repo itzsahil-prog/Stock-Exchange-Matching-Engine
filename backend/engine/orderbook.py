@@ -201,7 +201,6 @@ class OrderBook:
         return None
     
     def clear(self) -> None:
-        """Clear all orders from the book"""
         self.bids.clear()
         self.asks.clear()
         self.orders.clear()
