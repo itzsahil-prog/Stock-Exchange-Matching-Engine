@@ -131,15 +131,12 @@ class OrderBook:
         seq = next(self.sequence)
         
         if order.is_buy():
-            # Bids: negative price for max heap (highest price first)
             price_key = -order.price
             heapq.heappush(self.bids, (price_key, seq, order))
         else:
-            # Asks: positive price for min heap (lowest price first)
             price_key = order.price
             heapq.heappush(self.asks, (price_key, seq, order))
         
-        # Add to lookup index
         self.orders[order.order_id] = order
     
     def _prices_cross(self, incoming: Order, resting: Order) -> bool:
