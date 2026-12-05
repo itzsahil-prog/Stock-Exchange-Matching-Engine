@@ -1,5 +1,13 @@
 # 🚀 Enhanced Stock Exchange Matching Engine
 
+![Python](https://img.shields.io/badge/Python-3.11+-blue?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-18+-61DAFB?logo=react&logoColor=black)
+![Next.js](https://img.shields.io/badge/Next.js-14+-000000?logo=next.js&logoColor=white)
+![WebSocket](https://img.shields.io/badge/WebSocket-Real--time-orange)
+![Performance](https://img.shields.io/badge/Performance-19K+_orders/sec-red)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+
 A high-performance, production-ready stock exchange matching engine combining the best features from multiple reference implementations.
 
 ## 🎯 Features
