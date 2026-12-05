@@ -34,35 +34,23 @@ class STPMode(str, Enum):
 
 @dataclass
 class Order:
-    """
-    Order representation with lazy deletion support.
-    
-    Prices are stored as integers (cents) to avoid floating-point errors:
-    - $100.50 -> 10050
-    - $0.01 -> 1
-    
-    For cryptocurrency pairs, multiply by 100:
-    - $50,000.00 -> 5000000
-    """
     order_id: int
     symbol: str
     side: OrderSide
     order_type: OrderType
-    quantity: int  # In lots/shares
-    price: Optional[int]  # In cents, None for market orders
+    quantity: int
+    price: Optional[int]
     user_id: str
     timestamp: datetime
     
-    # Execution state
     filled_quantity: int = 0
     remaining_quantity: int = field(init=False)
     status: OrderStatus = OrderStatus.NEW
-    active: bool = True  # Lazy deletion flag
+    active: bool = True
     
-    # Advanced features
     stp_mode: STPMode = STPMode.NONE
-    iceberg_total: Optional[int] = None  # Total quantity for iceberg
-    iceberg_peak: Optional[int] = None   # Visible quantity
+    iceberg_total: Optional[int] = None
+    iceberg_peak: Optional[int] = None
     
     def __post_init__(self):
         """Initialize computed fields"""
