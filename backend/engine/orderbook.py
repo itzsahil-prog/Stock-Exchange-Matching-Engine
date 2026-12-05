@@ -25,37 +25,29 @@ class OrderBook:
     def submit_order(self, order: Order) -> MatchResult:
         result = MatchResult(order=order)
         
-        # Determine which side to match against
         is_buy = order.is_buy()
         opposite_book = self.asks if is_buy else self.bids
         
-        # Match while prices cross and quantity remains
         while order.remaining_quantity > 0 and opposite_book:
-            # Peek at best price
             best_entry = opposite_book[0]
             best_order = best_entry[2]
             
-            # Skip cancelled orders (lazy deletion)
             if not best_order.active:
                 heapq.heappop(opposite_book)
                 continue
             
-            # Check if prices cross
             if not self._prices_cross(order, best_order):
                 break
             
-            # Check self-trade prevention
             if order.user_id == best_order.user_id and order.stp_mode != STPMode.NONE:
                 stp_cancelled = self._handle_self_trade(order, best_order, result)
                 if stp_cancelled:
                     continue
                 break
             
-            # Execute trade at resting order's price (price-time priority)
             trade_qty = min(order.remaining_quantity, best_order.remaining_quantity)
-            trade_price = best_order.price  # Always use resting order's price
+            trade_price = best_order.price
             
-            # Create trade record
             trade = Trade(
                 trade_id=next(self.trade_sequence),
                 symbol=self.symbol,
