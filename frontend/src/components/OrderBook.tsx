@@ -25,7 +25,6 @@ export default function OrderBook({ symbol }: OrderBookProps) {
     <div className="bg-slate-800 rounded-lg p-6 shadow-xl border border-slate-700">
       <h2 className="text-xl font-bold mb-4 text-white">Order Book</h2>
       
-      {/* Last Price */}
       {last_price && (
         <div className="mb-4 p-3 bg-slate-700 rounded-lg text-center">
           <div className="text-sm text-slate-400">Last Price</div>
