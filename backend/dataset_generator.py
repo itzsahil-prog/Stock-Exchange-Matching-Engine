@@ -1,8 +1,3 @@
-"""
-Large dataset generator for realistic market simulation.
-
-Generates thousands of orders to simulate real trading activity.
-"""
 import random
 import time
 import sys
@@ -13,13 +8,11 @@ from engine.order import OrderSide, OrderType
 
 
 class DatasetGenerator:
-    """Generate large realistic trading datasets"""
     
     def __init__(self, engine: MatchingEngine):
         self.engine = engine
-        self.user_pool = [f"user_{i}" for i in range(1, 101)]  # 100 users
+        self.user_pool = [f"user_{i}" for i in range(1, 101)]
         
-        # Realistic price ranges for different asset types
         self.price_configs = {
             "BTC-USD": {"base": 50000, "variance": 2500, "size_range": (1, 10)},
             "ETH-USD": {"base": 3000, "variance": 150, "size_range": (5, 50)},
