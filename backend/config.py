@@ -1,12 +1,8 @@
-"""
-Configuration settings for the matching engine.
-"""
 from pydantic_settings import BaseSettings
 from typing import List
 
 
 class Settings(BaseSettings):
-    """Application settings"""
     
     # API Settings
     API_TITLE: str = "Enhanced Stock Exchange Matching Engine"
