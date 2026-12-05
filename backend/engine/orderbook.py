@@ -67,36 +67,20 @@ class OrderBook:
                 heapq.heappop(opposite_book)
                 del self.orders[best_order.order_id]
             
-            # Update statistics
             self.total_trades += 1
             self.total_volume += trade_qty
             self.last_price = trade_price
             
             result.trades.append(trade)
         
-        # Add remaining limit order to book
         if order.remaining_quantity > 0 and not order.is_market_order():
-            # Only limit orders rest in the book
             self._add_to_book(order)
         elif order.is_market_order() and order.remaining_quantity > 0:
-            # Market order remainder is dropped (not added to book)
             order.cancel()
         
         return result
     
     def cancel_order(self, order_id: int) -> Optional[Order]:
-        """
-        Cancel an order using lazy deletion.
-        
-        Instead of searching the heap, we mark the order as cancelled.
-        It will be removed when reached during matching.
-        
-        Args:
-            order_id: ID of order to cancel
-            
-        Returns:
-            Cancelled order if found, None otherwise
-        """
         order = self.orders.get(order_id)
         if not order or not order.active:
             return None
