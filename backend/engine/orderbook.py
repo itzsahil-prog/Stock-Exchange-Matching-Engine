@@ -140,29 +140,12 @@ class OrderBook:
         self.orders[order.order_id] = order
     
     def _prices_cross(self, incoming: Order, resting: Order) -> bool:
-        """
-        Check if incoming order price crosses with resting order.
-        
-        For buy orders: willing to pay >= asking price
-        For sell orders: willing to accept <= bidding price
-        Market orders always cross.
-        
-        Args:
-            incoming: New order
-            resting: Order already in book
-            
-        Returns:
-            True if prices cross (trade should occur)
-        """
-        # Market orders always cross
         if incoming.is_market_order():
             return True
         
         if incoming.is_buy():
-            # Buy crosses if bid >= ask
             return incoming.price >= resting.price
         else:
-            # Sell crosses if ask <= bid
             return incoming.price <= resting.price
     
     def _handle_self_trade(self, incoming: Order, resting: Order, result: MatchResult) -> bool:
