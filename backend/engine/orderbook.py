@@ -1,16 +1,4 @@
-"""
-High-performance order book implementation using heaps.
 
-Price-time priority (FIFO):
-- Best price first
-- At same price, oldest order first (FIFO)
-
-Complexity:
-- Insert: O(log N)
-- Match: O(1) per fill
-- Cancel: O(1) lazy deletion
-- Get depth: O(K) where K = depth levels
-"""
 import heapq
 import itertools
 from typing import Optional
