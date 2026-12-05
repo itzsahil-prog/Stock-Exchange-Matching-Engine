@@ -62,39 +62,27 @@ class MarketMaker:
                 await asyncio.sleep(1.0)
     
     def stop(self):
-        """Stop the market maker"""
         self.running = False
         logger.info("Market maker stopped")
     
     async def _place_orders(self, symbol: str):
-        """
-        Place buy and sell orders for a symbol.
-        
-        Args:
-            symbol: Trading pair symbol
-        """
-        # Get current reference price
         ref_price = self.reference_prices.get(symbol)
         if not ref_price:
             return
         
-        # Random walk: price can move up or down
-        price_change_bps = random.randint(-5, 5)  # -0.05% to +0.05%
+        price_change_bps = random.randint(-5, 5)
         ref_price = int(ref_price * (1 + price_change_bps / 10000))
         self.reference_prices[symbol] = ref_price
         
-        # Calculate spread
         half_spread_cents = int(ref_price * self.spread_bps / 10000 / 2)
         
         bid_price = ref_price - half_spread_cents
         ask_price = ref_price + half_spread_cents
         
-        # Random order sizes
         size_range = self.size_ranges.get(symbol, (1, 10))
         buy_size = random.randint(*size_range)
         sell_size = random.randint(*size_range)
         
-        # Place buy order
         try:
             buy_result = self.engine.submit_order(
                 symbol=symbol,
