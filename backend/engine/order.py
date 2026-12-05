@@ -53,7 +53,6 @@ class Order:
     iceberg_peak: Optional[int] = None
     
     def __post_init__(self):
-        """Initialize computed fields"""
         self.remaining_quantity = self.quantity
     
     def fill(self, quantity: int) -> None:
