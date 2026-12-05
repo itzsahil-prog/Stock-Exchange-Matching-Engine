@@ -60,11 +60,9 @@ class OrderBook:
                 taker_order_id=order.order_id
             )
             
-            # Update order quantities
             order.fill(trade_qty)
             best_order.fill(trade_qty)
             
-            # Remove fully filled resting order
             if best_order.remaining_quantity <= 0:
                 heapq.heappop(opposite_book)
                 del self.orders[best_order.order_id]
