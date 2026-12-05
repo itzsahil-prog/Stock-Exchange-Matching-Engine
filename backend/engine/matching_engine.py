@@ -1,6 +1,3 @@
-"""
-Main matching engine coordinating multiple order books.
-"""
 from typing import Optional, Dict
 from datetime import datetime
 import itertools
@@ -10,46 +7,20 @@ from .orderbook import OrderBook
 
 
 class MatchingEngine:
-    """
-    Multi-symbol matching engine managing order books for multiple trading pairs.
-    
-    Features:
-    - Thread-safe order processing (single-threaded by design for determinism)
-    - Multiple symbol support
-    - Order ID generation
-    - Statistics aggregation
-    """
     
     def __init__(self, symbols: list[str] = None):
-        """
-        Initialize matching engine.
-        
-        Args:
-            symbols: List of trading pair symbols (e.g., ['BTC-USD', 'ETH-USD'])
-        """
-        # Order books by symbol
         self.books: Dict[str, OrderBook] = {}
         
-        # Initialize books for provided symbols
         if symbols:
             for symbol in symbols:
                 self.books[symbol] = OrderBook(symbol)
         
-        # Global order ID generator
         self.order_id_sequence = itertools.count(1)
-        
-        # Engine statistics
         self.total_orders = 0
         self.total_trades = 0
         self.start_time = datetime.utcnow()
     
     def add_symbol(self, symbol: str) -> None:
-        """
-        Add a new trading pair.
-        
-        Args:
-            symbol: Trading pair symbol (e.g., 'BTC-USD')
-        """
         if symbol not in self.books:
             self.books[symbol] = OrderBook(symbol)
     
