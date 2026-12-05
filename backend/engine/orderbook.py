@@ -149,31 +149,17 @@ class OrderBook:
             return incoming.price <= resting.price
     
     def _handle_self_trade(self, incoming: Order, resting: Order, result: MatchResult) -> bool:
-        """
-        Handle self-trade prevention.
-        
-        Args:
-            incoming: New order
-            resting: Order in book
-            result: Match result to update
-            
-        Returns:
-            True if resting order was cancelled and should be skipped
-        """
         if incoming.stp_mode == STPMode.CANCEL_RESTING:
-            # Cancel the resting order
             resting.cancel()
             del self.orders[resting.order_id]
             result.cancelled_orders.append(resting.order_id)
             return True
         
         elif incoming.stp_mode == STPMode.CANCEL_INCOMING:
-            # Cancel the incoming order
             incoming.cancel()
             return False
         
         elif incoming.stp_mode == STPMode.CANCEL_BOTH:
-            # Cancel both orders
             resting.cancel()
             incoming.cancel()
             del self.orders[resting.order_id]
@@ -183,17 +169,6 @@ class OrderBook:
         return False
     
     def _aggregate_side(self, heap: list, levels: int, is_bid: bool) -> list[dict]:
-        """
-        Aggregate orders into price levels for L2 depth.
-        
-        Args:
-            heap: Order heap (bids or asks)
-            levels: Number of levels to return
-            is_bid: True for bids, False for asks
-            
-        Returns:
-            List of price levels with aggregated quantities
-        """
         price_levels = {}
         
         for price_key, seq, order in heap:
