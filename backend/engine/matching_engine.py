@@ -40,29 +40,9 @@ class MatchingEngine:
         user_id: str,
         stp_mode: STPMode = STPMode.NONE
     ) -> MatchResult:
-        """
-        Submit a new order to the matching engine.
-        
-        Args:
-            symbol: Trading pair symbol
-            side: Buy or sell
-            order_type: Market or limit
-            quantity: Order quantity
-            price: Price in cents (None for market orders)
-            user_id: User identifier
-            stp_mode: Self-trade prevention mode
-            
-        Returns:
-            MatchResult with trades and order status
-            
-        Raises:
-            ValueError: If symbol doesn't exist or invalid parameters
-        """
-        # Validate symbol
         if symbol not in self.books:
             raise ValueError(f"Unknown symbol: {symbol}")
         
-        # Validate parameters
         if quantity <= 0:
             raise ValueError("Quantity must be positive")
         
@@ -70,10 +50,8 @@ class MatchingEngine:
             raise ValueError("Limit orders require positive price")
         
         if order_type == OrderType.MARKET and price is not None:
-            # Market orders should not have price
             price = None
         
-        # Create order
         order = Order(
             order_id=next(self.order_id_sequence),
             symbol=symbol,
