@@ -20,36 +20,29 @@ class BroadcastManager:
         self._setup_handlers()
     
     def _setup_handlers(self):
-        """Setup Socket.IO event handlers"""
         
         @self.sio.event
         async def connect(sid, environ):
-            """Handle client connection"""
             logger.info(f"Client connected: {sid}")
             self.subscriptions[sid] = set()
         
         @self.sio.event
         async def disconnect(sid):
-            """Handle client disconnection"""
             logger.info(f"Client disconnected: {sid}")
             if sid in self.subscriptions:
                 del self.subscriptions[sid]
     
     async def add_client(self, client_id: str):
-        """Add a new client"""
         if client_id not in self.subscriptions:
             self.subscriptions[client_id] = set()
     
     async def remove_client(self, client_id: str):
-        """Remove a client"""
         if client_id in self.subscriptions:
-            # Leave all rooms
             for symbol in self.subscriptions[client_id]:
                 await self.sio.leave_room(client_id, symbol)
             del self.subscriptions[client_id]
     
     async def subscribe(self, client_id: str, symbol: str):
-        """Subscribe a client to a symbol's updates"""
         if client_id not in self.subscriptions:
             self.subscriptions[client_id] = set()
         
@@ -58,7 +51,6 @@ class BroadcastManager:
         logger.info(f"Client {client_id} subscribed to {symbol}")
     
     async def unsubscribe(self, client_id: str, symbol: str):
-        """Unsubscribe a client from a symbol's updates"""
         if client_id in self.subscriptions:
             self.subscriptions[client_id].discard(symbol)
             await self.sio.leave_room(client_id, symbol)
