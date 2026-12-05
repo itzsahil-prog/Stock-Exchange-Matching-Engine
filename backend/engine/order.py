@@ -8,7 +8,6 @@ from datetime import datetime
 
 
 class OrderSide(str, Enum):
-    """Order side: buy or sell"""
     BUY = "buy"
     SELL = "sell"
 
