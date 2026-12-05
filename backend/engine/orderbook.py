@@ -175,7 +175,6 @@ class OrderBook:
             if not order.active:
                 continue
             
-            # Convert price key back to actual price
             price = -price_key if is_bid else price_key
             
             if price not in price_levels:
@@ -184,7 +183,6 @@ class OrderBook:
             price_levels[price]["quantity"] += order.remaining_quantity
             price_levels[price]["count"] += 1
         
-        # Sort and limit to requested levels
         sorted_prices = sorted(price_levels.keys(), reverse=is_bid)[:levels]
         
         return [
