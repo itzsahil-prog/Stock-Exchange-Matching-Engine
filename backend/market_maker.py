@@ -93,7 +93,6 @@ class MarketMaker:
                 user_id="market_maker"
             )
             
-            # Broadcast trades
             for trade in buy_result.trades:
                 await self.broadcast.broadcast_trade(symbol, {
                     "trade_id": trade.trade_id,
