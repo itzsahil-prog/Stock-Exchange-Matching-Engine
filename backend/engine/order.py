@@ -26,7 +26,6 @@ class OrderStatus(str, Enum):
 
 
 class STPMode(str, Enum):
-    """Self-Trade Prevention modes"""
     NONE = "none"
     CANCEL_RESTING = "cancel_resting"
     CANCEL_INCOMING = "cancel_incoming"
