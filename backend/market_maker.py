@@ -21,16 +21,6 @@ class MarketMaker:
         spread_bps: int = 10,
         interval: float = 1.0
     ):
-        """
-        Initialize market maker.
-        
-        Args:
-            engine: Matching engine instance
-            broadcast: Broadcast manager for updates
-            symbols: List of symbols to provide liquidity for
-            spread_bps: Spread in basis points (default: 10 = 0.1%)
-            interval: Time between order placements in seconds
-        """
         self.engine = engine
         self.broadcast = broadcast
         self.symbols = symbols
@@ -38,13 +28,12 @@ class MarketMaker:
         self.interval = interval
         self.running = False
         
-        # Reference prices for each symbol (in cents)
         self.reference_prices = {
-            "BTC-USD": 5000000,  # $50,000
-            "ETH-USD": 300000,   # $3,000
-            "SOL-USD": 10000,    # $100
-            "AAPL": 17500,       # $175
-            "GOOGL": 14000       # $140
+            "BTC-USD": 5000000,
+            "ETH-USD": 300000,
+            "SOL-USD": 10000,
+            "AAPL": 17500,
+            "GOOGL": 14000
         }
         
         # Order size ranges
