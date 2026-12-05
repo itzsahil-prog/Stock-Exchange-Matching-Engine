@@ -15,11 +15,8 @@ class BroadcastManager:
             engineio_logger=False
         )
         
-        # Track client subscriptions
-        # Format: {client_id: {symbol1, symbol2, ...}}
         self.subscriptions: Dict[str, Set[str]] = {}
         
-        # Setup event handlers
         self._setup_handlers()
     
     def _setup_handlers(self):
