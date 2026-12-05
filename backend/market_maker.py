@@ -1,6 +1,3 @@
-"""
-Automated market maker bot for providing liquidity.
-"""
 import asyncio
 import random
 from typing import List
@@ -15,16 +12,6 @@ logger = logging.getLogger(__name__)
 
 
 class MarketMaker:
-    """
-    Automated market maker that provides liquidity by continuously placing
-    buy and sell orders around a reference price.
-    
-    Features:
-    - Maintains bid-ask spread
-    - Random walk price movement
-    - Configurable order sizes and spreads
-    - Prevents self-trading
-    """
     
     def __init__(
         self,
