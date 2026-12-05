@@ -1,6 +1,3 @@
-"""
-WebSocket broadcast manager for real-time market data streaming.
-"""
 import socketio
 from typing import Dict, Set
 import logging
@@ -9,14 +6,6 @@ logger = logging.getLogger(__name__)
 
 
 class BroadcastManager:
-    """
-    Manages WebSocket connections and broadcasts market data updates.
-    
-    Features:
-    - Symbol-based subscriptions
-    - Efficient room-based broadcasting
-    - Connection lifecycle management
-    """
     
     def __init__(self):
         self.sio = socketio.AsyncServer(
