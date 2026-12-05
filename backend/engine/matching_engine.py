@@ -25,15 +25,6 @@ class MatchingEngine:
             self.books[symbol] = OrderBook(symbol)
     
     def remove_symbol(self, symbol: str) -> bool:
-        """
-        Remove a trading pair.
-        
-        Args:
-            symbol: Trading pair symbol
-            
-        Returns:
-            True if removed, False if not found
-        """
         if symbol in self.books:
             del self.books[symbol]
             return True
