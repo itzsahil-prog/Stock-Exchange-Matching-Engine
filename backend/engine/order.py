@@ -56,12 +56,6 @@ class Order:
         self.remaining_quantity = self.quantity
     
     def fill(self, quantity: int) -> None:
-        """
-        Fill part of the order.
-        
-        Args:
-            quantity: Amount to fill
-        """
         self.filled_quantity += quantity
         self.remaining_quantity -= quantity
         
