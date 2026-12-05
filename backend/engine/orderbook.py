@@ -128,12 +128,6 @@ class OrderBook:
         }
     
     def _add_to_book(self, order: Order) -> None:
-        """
-        Add order to the appropriate side of the book.
-        
-        Args:
-            order: Order to add
-        """
         seq = next(self.sequence)
         
         if order.is_buy():
