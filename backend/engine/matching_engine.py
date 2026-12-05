@@ -161,7 +161,6 @@ class ReferenceEngine:
         
         trades = []
         
-        # Try to match with existing orders
         while order.remaining_quantity > 0:
             matched = False
             
@@ -169,15 +168,12 @@ class ReferenceEngine:
                 if not resting.active:
                     continue
                 
-                # Check if opposite sides
                 if resting.side == order.side:
                     continue
                 
-                # Check if prices cross
                 if not self._prices_cross(order, resting):
                     continue
                 
-                # Execute trade
                 trade_qty = min(order.remaining_quantity, resting.remaining_quantity)
                 trade_price = resting.price
                 
@@ -198,14 +194,12 @@ class ReferenceEngine:
             if not matched:
                 break
         
-        # Add to book if limit order with remaining quantity
         if order.remaining_quantity > 0 and not order.is_market_order():
             self.orders.append(order)
         
         return order, trades
     
     def _prices_cross(self, incoming: Order, resting: Order) -> bool:
-        """Check if prices cross"""
         if incoming.is_market_order():
             return True
         
@@ -215,5 +209,4 @@ class ReferenceEngine:
             return incoming.price <= resting.price
     
     def get_orders(self) -> list[Order]:
-        """Get all active orders"""
         return [o for o in self.orders if o.active]
