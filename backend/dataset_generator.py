@@ -45,11 +45,9 @@ class DatasetGenerator:
             order_type = OrderType.MARKET
             price_cents = None
         
-        # Random quantity
         size_range = config["size_range"]
         quantity = random.randint(*size_range)
         
-        # Random user
         user_id = random.choice(self.user_pool)
         
         return symbol, side, order_type, quantity, price_cents, user_id
