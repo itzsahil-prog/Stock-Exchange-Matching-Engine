@@ -9,52 +9,20 @@ from .order import Order, OrderSide, OrderType, Trade, MatchResult, PriceLevel, 
 
 
 class OrderBook:
-    """
-    Double-sided order book with price-time priority.
-    
-    Bids (buy orders): Max heap by price, then FIFO
-    Asks (sell orders): Min heap by price, then FIFO
-    """
     
     def __init__(self, symbol: str):
         self.symbol = symbol
         
-        # Heaps for each side
-        # Format: (price_key, sequence, order)
-        # - Bids: negative price for max heap behavior
-        # - Asks: positive price for min heap behavior
         self.bids: list[tuple[int, int, Order]] = []
         self.asks: list[tuple[int, int, Order]] = []
-        
-        # Order lookup index for O(1) cancellation
         self.orders: dict[int, Order] = {}
-        
-        # Sequence counter for FIFO at same price
         self.sequence = itertools.count()
-        
-        # Trade ID generator
         self.trade_sequence = itertools.count(1)
-        
-        # Statistics
         self.total_trades = 0
         self.total_volume = 0
         self.last_price: Optional[int] = None
     
     def submit_order(self, order: Order) -> MatchResult:
-        """
-        Submit a new order to the book.
-        
-        Process:
-        1. Try to match against opposite side
-        2. If limit order with remaining quantity, add to book
-        3. If market order with remaining quantity, reject remainder
-        
-        Args:
-            order: Order to submit
-            
-        Returns:
-            MatchResult with trades and final order state
-        """
         result = MatchResult(order=order)
         
         # Determine which side to match against
