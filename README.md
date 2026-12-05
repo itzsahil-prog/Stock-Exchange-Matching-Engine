@@ -26,8 +26,8 @@ A high-performance, production-ready stock exchange matching engine combining th
 - 📈 **Trade History** - Persistent trade execution records
 - 🤖 **Market Maker Bot** - Automated liquidity provisioning
 
-### Performance
-- ⚡ **1M+ orders/sec** throughput (pure Python)
+## Performance
+- ⚡ **19K+ orders/sec** throughput (pure Python)
 - 📉 **Sub-millisecond latency** on modern hardware
 - 🧪 **Reference Engine Validation** - Correctness verified against brute-force engine
 - 📊 **Comprehensive Benchmarks** - Throughput and latency profiling
