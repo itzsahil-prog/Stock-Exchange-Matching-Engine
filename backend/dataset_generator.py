@@ -32,14 +32,11 @@ class DatasetGenerator:
         
         side = random.choice([OrderSide.BUY, OrderSide.SELL])
         
-        # 75% limit orders, 25% market orders
         if random.random() < 0.75:
             order_type = OrderType.LIMIT
-            # Price around base with some variance
             base_price = config["base"]
             variance = config["variance"]
             
-            # Add slight bias to create spread
             if side == OrderSide.BUY:
                 price_cents = int((base_price + random.uniform(-variance, variance * 0.3)) * 100)
             else:
@@ -58,21 +55,12 @@ class DatasetGenerator:
         return symbol, side, order_type, quantity, price_cents, user_id
     
     def populate_initial_book(self, symbol: str, levels: int = 10, orders_per_level: int = 5):
-        """
-        Populate order book with initial liquidity.
-        
-        Args:
-            symbol: Trading symbol
-            levels: Number of price levels per side
-            orders_per_level: Orders at each price level
-        """
         config = self.price_configs.get(symbol, {"base": 100, "variance": 10, "size_range": (1, 10)})
         base_price = config["base"]
-        tick_size = max(base_price * 0.001, 0.01)  # 0.1% or $0.01 minimum
+        tick_size = max(base_price * 0.001, 0.01)
         
         print(f"  Populating {symbol} with {levels} levels, {orders_per_level} orders per level...")
         
-        # Create bid ladder
         for level in range(levels):
             bid_price = int((base_price - tick_size * (level + 1)) * 100)
             for _ in range(orders_per_level):
