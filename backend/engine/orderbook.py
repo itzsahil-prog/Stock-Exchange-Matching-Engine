@@ -90,19 +90,9 @@ class OrderBook:
         return order
     
     def get_order(self, order_id: int) -> Optional[Order]:
-        """Get order by ID"""
         return self.orders.get(order_id)
     
     def get_depth(self, levels: int = 10) -> dict:
-        """
-        Get L2 market depth (aggregated price levels).
-        
-        Args:
-            levels: Number of price levels to return per side
-            
-        Returns:
-            Dict with 'bids' and 'asks' price levels
-        """
         return {
             "symbol": self.symbol,
             "bids": self._aggregate_side(self.bids, levels, is_bid=True),
