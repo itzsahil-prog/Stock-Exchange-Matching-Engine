@@ -64,59 +64,27 @@ class MatchingEngine:
             stp_mode=stp_mode
         )
         
-        # Submit to order book
         book = self.books[symbol]
         result = book.submit_order(order)
         
-        # Update statistics
         self.total_orders += 1
         self.total_trades += len(result.trades)
         
         return result
     
     def cancel_order(self, symbol: str, order_id: int) -> Optional[Order]:
-        """
-        Cancel an existing order.
-        
-        Args:
-            symbol: Trading pair symbol
-            order_id: Order ID to cancel
-            
-        Returns:
-            Cancelled order if found, None otherwise
-        """
         if symbol not in self.books:
             return None
         
         return self.books[symbol].cancel_order(order_id)
     
     def get_order(self, symbol: str, order_id: int) -> Optional[Order]:
-        """
-        Get order details.
-        
-        Args:
-            symbol: Trading pair symbol
-            order_id: Order ID
-            
-        Returns:
-            Order if found, None otherwise
-        """
         if symbol not in self.books:
             return None
         
         return self.books[symbol].get_order(order_id)
     
     def get_orderbook(self, symbol: str, depth: int = 10) -> Optional[dict]:
-        """
-        Get L2 order book depth.
-        
-        Args:
-            symbol: Trading pair symbol
-            depth: Number of price levels per side
-            
-        Returns:
-            Order book depth or None if symbol doesn't exist
-        """
         if symbol not in self.books:
             return None
         
