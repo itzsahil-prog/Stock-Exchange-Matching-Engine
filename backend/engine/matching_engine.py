@@ -91,42 +91,18 @@ class MatchingEngine:
         return self.books[symbol].get_depth(depth)
     
     def get_spread(self, symbol: str) -> Optional[dict]:
-        """
-        Get bid-ask spread.
-        
-        Args:
-            symbol: Trading pair symbol
-            
-        Returns:
-            Spread information or None if symbol doesn't exist
-        """
         if symbol not in self.books:
             return None
         
         return self.books[symbol].get_spread()
     
     def get_symbol_stats(self, symbol: str) -> Optional[dict]:
-        """
-        Get statistics for a specific symbol.
-        
-        Args:
-            symbol: Trading pair symbol
-            
-        Returns:
-            Symbol statistics or None if symbol doesn't exist
-        """
         if symbol not in self.books:
             return None
         
         return self.books[symbol].get_stats()
     
     def get_engine_stats(self) -> dict:
-        """
-        Get overall engine statistics.
-        
-        Returns:
-            Dict with engine-wide statistics
-        """
         uptime = (datetime.utcnow() - self.start_time).total_seconds()
         
         return {
@@ -139,19 +115,9 @@ class MatchingEngine:
         }
     
     def get_all_symbols(self) -> list[str]:
-        """Get list of all trading pair symbols"""
         return list(self.books.keys())
     
     def clear_symbol(self, symbol: str) -> bool:
-        """
-        Clear all orders from a symbol's order book.
-        
-        Args:
-            symbol: Trading pair symbol
-            
-        Returns:
-            True if cleared, False if symbol doesn't exist
-        """
         if symbol not in self.books:
             return False
         
