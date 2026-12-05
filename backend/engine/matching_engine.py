@@ -125,7 +125,6 @@ class MatchingEngine:
         return True
     
     def reset(self) -> None:
-        """Reset entire engine (clear all books and statistics)"""
         for book in self.books.values():
             book.clear()
         
@@ -135,12 +134,6 @@ class MatchingEngine:
 
 
 class ReferenceEngine:
-    """
-    Simple brute-force matching engine for correctness validation.
-    
-    This engine uses a naive O(N) approach but is obviously correct.
-    Used to verify the optimized heap-based engine produces identical results.
-    """
     
     def __init__(self):
         self.orders: list[Order] = []
@@ -155,7 +148,6 @@ class ReferenceEngine:
         price: Optional[int],
         user_id: str = "test"
     ) -> tuple[Order, list]:
-        """Submit order and return (order, trades)"""
         order = Order(
             order_id=next(self.order_id_sequence),
             symbol="TEST",
