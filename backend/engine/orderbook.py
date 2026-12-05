@@ -116,7 +116,6 @@ class OrderBook:
         }
     
     def get_stats(self) -> dict:
-        """Get order book statistics"""
         return {
             "symbol": self.symbol,
             "total_trades": self.total_trades,
