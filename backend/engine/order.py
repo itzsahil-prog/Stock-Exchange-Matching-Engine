@@ -13,7 +13,6 @@ class OrderSide(str, Enum):
 
 
 class OrderType(str, Enum):
-    """Order type"""
     MARKET = "market"
     LIMIT = "limit"
 
