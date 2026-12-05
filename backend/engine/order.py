@@ -18,7 +18,6 @@ class OrderType(str, Enum):
 
 
 class OrderStatus(str, Enum):
-    """Order lifecycle status"""
     NEW = "new"
     PARTIAL = "partial"
     FILLED = "filled"
