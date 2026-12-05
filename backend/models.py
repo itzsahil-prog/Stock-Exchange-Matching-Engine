@@ -1,13 +1,9 @@
-"""
-Pydantic models for API requests and responses.
-"""
 from pydantic import BaseModel, Field, field_validator
 from typing import Optional, List
 from datetime import datetime
 
 
 class OrderRequest(BaseModel):
-    """Order submission request"""
     symbol: str = Field(..., description="Trading pair symbol", example="BTC-USD")
     side: str = Field(..., description="Order side: buy or sell", pattern="^(buy|sell)$")
     type: str = Field(..., description="Order type: market or limit", pattern="^(market|limit)$")
@@ -19,7 +15,6 @@ class OrderRequest(BaseModel):
     @field_validator('price')
     @classmethod
     def validate_price(cls, v, info):
-        """Validate price is provided for limit orders"""
         if info.data.get('type') == 'limit' and v is None:
             raise ValueError('Price is required for limit orders')
         return v
@@ -38,7 +33,6 @@ class OrderRequest(BaseModel):
 
 
 class TradeResponse(BaseModel):
-    """Trade execution details"""
     trade_id: int
     price: float
     quantity: int
@@ -46,7 +40,6 @@ class TradeResponse(BaseModel):
 
 
 class OrderResponse(BaseModel):
-    """Order submission response"""
     order_id: int
     symbol: str
     side: str
@@ -62,7 +55,6 @@ class OrderResponse(BaseModel):
 
 
 class CancelResponse(BaseModel):
-    """Order cancellation response"""
     order_id: int
     symbol: str
     status: str
@@ -70,14 +62,12 @@ class CancelResponse(BaseModel):
 
 
 class PriceLevelResponse(BaseModel):
-    """Price level in order book"""
     price: float
     quantity: int
     orders: int
 
 
 class OrderBookResponse(BaseModel):
-    """Order book depth response"""
     symbol: str
     bids: List[PriceLevelResponse]
     asks: List[PriceLevelResponse]
@@ -86,7 +76,6 @@ class OrderBookResponse(BaseModel):
 
 
 class SpreadResponse(BaseModel):
-    """Bid-ask spread response"""
     bid: float
     ask: float
     spread: float
@@ -94,7 +83,6 @@ class SpreadResponse(BaseModel):
 
 
 class StatsResponse(BaseModel):
-    """Market statistics response"""
     symbol: str
     total_trades: int
     total_volume: int
