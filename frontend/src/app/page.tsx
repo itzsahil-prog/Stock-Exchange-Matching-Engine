@@ -14,7 +14,6 @@ export default function Home() {
   const [connected, setConnected] = useState(false);
 
   useEffect(() => {
-    // Connect to WebSocket
     connectWebSocket();
     setConnected(true);
 
@@ -24,7 +23,6 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    // Subscribe to selected symbol
     if (connected && selectedSymbol) {
       const socket = (window as any).exchangeSocket;
       if (socket) {
